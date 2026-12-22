@@ -62,4 +62,32 @@ class LinkedQueue:
 
     def huy_lich_kham(self, ma):
         # PHA_2 (Câu 6: xóa node đầu tiên có value == ma, cập nhật head/tail/_size, trả True/False)
-        pass
+        if self.head is None:
+            return False
+
+        # Trường hợp 2: Node cần xóa nằm ở ngay đầu (head)
+        if self.head.value == ma:
+            self.head = self.head.next
+            # Nếu sau khi xóa, hàng đợi trở nên rỗng (tức ban đầu chỉ có 1 node)
+            if self.head is None:
+                self.tail = None
+            self._size -= 1
+            return True
+
+        # Trường hợp 3: Node cần xóa nằm ở giữa hoặc cuối hàng đợi
+        prev = self.head
+        cur = self.head.next
+        while cur is not None:
+            if cur.value == ma:
+                # Bỏ qua node cur
+                prev.next = cur.next
+                # Nếu node vừa xóa chính là tail (node cuối cùng)
+                if cur == self.tail:
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev = cur
+            cur = cur.next
+
+        # Trường hợp 4: Duyệt hết danh sách nhưng không tìm thấy `ma`
+        return False
